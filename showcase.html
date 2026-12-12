@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Showcase — Ruffy Manuel</title>
+  <meta name="description" content="Engineering showcases for enterprise internal systems.">
+  <meta name="theme-color" content="#0a0d14">
+  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/showcase.css?v=3">
+</head>
+<body>
+  <a class="skip-link" href="#showcase-main">Skip to showcase</a>
+
+  <header class="showcase-header">
+    <div class="container showcase-header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span data-site="name">Ruffy Manuel</span>
+      </a>
+      <nav class="showcase-nav" aria-label="Showcase navigation">
+        <a class="btn btn-ghost btn-sm" href="index.html#projects">Back to Portfolio</a>
+        <button type="button" class="btn btn-outline btn-sm" id="showcase-close" aria-label="Close showcase and return to portfolio">Close</button>
+        <a class="btn btn-outline btn-sm" id="showcase-prev" href="index.html#projects">Previous Project</a>
+        <a class="btn btn-outline btn-sm" id="showcase-next" href="index.html#projects">Next Project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="showcase-main">
+    <section class="showcase-hero" aria-labelledby="showcase-title">
+      <div class="container">
+        <p class="eyebrow" id="showcase-category">Project Showcase</p>
+        <h1 id="showcase-title">Project Showcase</h1>
+        <p class="showcase-role" id="showcase-role"></p>
+        <ul class="pills showcase-stack" id="showcase-stack" aria-label="Technology stack"></ul>
+        <nav class="quick-jumps" aria-label="Showcase sections">
+          <a href="#overview">Overview</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#decisions">Decisions &amp; Impact</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="showcase-section" id="overview" aria-labelledby="overview-title">
+      <div class="container showcase-content">
+        <header class="showcase-section-head">
+          <p class="eyebrow">Overview</p>
+          <h2 id="overview-title">Problem &amp; Operational Context</h2>
+        </header>
+        <div class="showcase-panel" id="showcase-problem"></div>
+      </div>
+    </section>
+
+    <section class="showcase-section section-alt" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="container showcase-content">
+        <header class="showcase-section-head">
+          <p class="eyebrow">Screenshot Gallery</p>
+          <h2 id="screenshots-title">Workflow previews</h2>
+          <p>Use the thumbnails to inspect each workflow. Select the main preview to enlarge it.</p>
+        </header>
+        <div class="gallery" id="showcase-gallery"></div>
+      </div>
+    </section>
+
+    <section class="showcase-section" id="architecture" aria-labelledby="architecture-title">
+      <div class="container showcase-content">
+        <header class="showcase-section-head">
+          <p class="eyebrow">System Architecture</p>
+          <h2 id="architecture-title">Data, boundaries &amp; deployment</h2>
+        </header>
+        <div class="showcase-list" id="showcase-architecture"></div>
+      </div>
+    </section>
+
+    <section class="showcase-section section-alt" id="decisions" aria-labelledby="decisions-title">
+      <div class="container showcase-content">
+        <header class="showcase-section-head">
+          <p class="eyebrow">Key Engineering Decisions</p>
+          <h2 id="decisions-title">Trade-offs &amp; reliability safeguards</h2>
+        </header>
+        <div class="showcase-list" id="showcase-decisions"></div>
+      </div>
+    </section>
+
+    <section class="showcase-section" id="impact" aria-labelledby="impact-title">
+      <div class="container showcase-content">
+        <header class="showcase-section-head">
+          <p class="eyebrow">Operational Impact</p>
+          <h2 id="impact-title">What the system enables</h2>
+        </header>
+        <div class="showcase-list" id="showcase-impact"></div>
+      </div>
+    </section>
+
+    <section class="showcase-footer-nav" aria-label="Project navigation">
+      <div class="container showcase-footer-nav-inner">
+        <a class="btn btn-ghost" href="index.html#projects">All Projects</a>
+        <div>
+          <a class="btn btn-outline" id="showcase-prev-bottom" href="index.html#projects">Previous Project</a>
+          <a class="btn btn-primary" id="showcase-next-bottom" href="index.html#projects">Next Project</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="showcase-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <header class="lightbox-header">
+        <div>
+          <p class="eyebrow">Screenshot Gallery</p>
+          <h2 id="lightbox-title">Screenshot preview</h2>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close screenshot preview">&times;</button>
+      </header>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-arrow lightbox-prev" id="lightbox-prev" aria-label="Previous screenshot">&larr;</button>
+        <img id="lightbox-image" src="assets/images/showcase/fallback.svg" alt="Screenshot preview" loading="lazy" decoding="async">
+        <button type="button" class="lightbox-arrow lightbox-next" id="lightbox-next" aria-label="Next screenshot">&rarr;</button>
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/showcase.js?v=4" defer></script>
+</body>
+</html>

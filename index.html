@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruffy Manuel — Full-Stack Developer & Internal Systems Builder</title>
+  <meta name="description" content="Full-stack developer building enterprise-grade operational software, reliable databases, and internal business tools. Case studies in asset management, POS, and helpdesk systems.">
+  <meta name="theme-color" content="#0a0d14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f19'/%3E%3Cpath d='M9 10l6 6-6 6M17 22h7' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css?v=6">
+</head>
+<body class="app-shell">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- 1. STICKY NAV -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span data-site="name">Ruffy Manuel</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#overview" data-nav data-app-tab="overview">Overview</a></li>
+          <li><a href="#projects" data-nav data-app-tab="projects">Projects</a></li>
+          <li><a href="#approach" data-nav data-app-tab="approach">Engineering Approach</a></li>
+          <li><a href="#skills" data-nav data-app-tab="skills">Skills</a></li>
+          <li><a href="#contact" data-nav data-app-tab="contact">Contact</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href="#contact" data-contact-action>Resume / Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 2. HERO -->
+    <div class="app-stage" id="app-stage">
+    <section class="hero app-view is-active" id="overview" data-view="overview" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">FULL-STACK SOFTWARE ENGINEER &middot; ENTERPRISE WEB SYSTEMS</p>
+            <h1 id="hero-title">Dependable operational software, built from the database up.</h1>
+            <p class="lead">
+              I architect and ship enterprise-grade web applications—asset management, point-of-sale, and
+              helpdesk platforms—engineered for data integrity, role-based security, and resilient daily operations.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#projects">Explore Case Studies <span aria-hidden="true">&darr;</span></a>
+              <a class="btn btn-ghost" href="#contact">Start a Conversation</a>
+            </div>
+          </div>
+
+          <aside class="system-card" aria-label="System architecture summary">
+            <div class="system-card-head">
+              <span><span class="system-status-dot" aria-hidden="true"></span>System architecture</span>
+              <span class="tnum">03 / 03</span>
+            </div>
+            <div class="system-card-map" aria-hidden="true">
+              <div class="system-layer">
+                <span class="system-layer-label">Interface</span>
+                <strong>Vanilla JS</strong>
+              </div>
+              <span class="system-link"></span>
+              <div class="system-layer">
+                <span class="system-layer-label">Application</span>
+                <strong>PHP / API</strong>
+              </div>
+              <span class="system-link"></span>
+              <div class="system-layer">
+                <span class="system-layer-label">Data</span>
+                <strong>SQLite / MySQL</strong>
+              </div>
+            </div>
+            <div class="system-card-foot">
+              <span>Reliable by design</span>
+              <span>Offline-ready</span>
+            </div>
+          </aside>
+        </div>
+
+        <ul class="metrics" aria-label="Highlights">
+          <li class="metric">
+            <span class="metric-value tnum">3</span>
+            <span class="metric-label">Enterprise Internal Systems</span>
+          </li>
+          <li class="metric">
+            <span class="metric-value">Offline-First</span>
+            <span class="metric-label">Multi-Role Architecture</span>
+          </li>
+          <li class="metric">
+            <span class="metric-value">Full-Stack</span>
+            <span class="metric-label">Web &amp; Database Engineering</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. CASE STUDIES -->
+    <section id="projects" class="section app-view" data-view="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Featured Case Studies</p>
+          <h2 id="projects-title">Systems in production use</h2>
+          <p class="section-sub">Each case study covers the problem, the architecture, the engineering decisions, and the operational result.</p>
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="Filter case studies by category">
+          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="asset" aria-pressed="false">Asset &amp; Lifecycle Systems</button>
+          <button type="button" class="chip" data-filter="pos" aria-pressed="false">POS &amp; Commerce</button>
+          <button type="button" class="chip" data-filter="helpdesk" aria-pressed="false">Helpdesk &amp; Operations</button>
+          <span class="filter-count tnum" id="filter-count" role="status" aria-live="polite">Showing 3 of 3</span>
+        </div>
+
+        <div class="card-grid" id="project-grid">
+
+          <article class="card" data-category="asset" data-id="itm">
+            <div class="card-top">
+              <span class="tag">Asset &amp; Lifecycle Systems</span>
+              <span class="card-index tnum" aria-hidden="true">01</span>
+            </div>
+            <h3>ITM &mdash; Enterprise IT Asset Management System</h3>
+            <p class="card-summary">Offline-capable asset tracking with multi-role access, QR-based audits, and two-way Google Sheets sync, deployable on plain PHP hosting.</p>
+            <ul class="pills" aria-label="Tech stack">
+              <li>Vanilla PHP</li><li>SQLite (WAL)</li><li>Vanilla JS</li><li>CSS3</li><li>Google Sheets API</li><li>PHP GD</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="#project/itm" data-project-link="itm">View Showcase <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-category="pos" data-id="tallyonpos">
+            <div class="card-top">
+              <span class="tag">POS &amp; Commerce</span>
+              <span class="card-index tnum" aria-hidden="true">02</span>
+            </div>
+            <h3>tallyonPOS &mdash; Point-of-Sale &amp; Operations System</h3>
+            <p class="card-summary">Fast checkout, live stock tracking, approval-gated overrides, and clear end-of-day reporting for day-to-day store operations.</p>
+            <ul class="pills" aria-label="Tech stack">
+              <li>Web / Application Stack</li><li>Structured Database</li><li>Role-Based Controls</li><li>Reporting</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="#project/tallyonpos" data-project-link="tallyonpos">View Showcase <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-category="helpdesk" data-id="helpdesk">
+            <div class="card-top">
+              <span class="tag">Helpdesk &amp; Operations</span>
+              <span class="card-index tnum" aria-hidden="true">03</span>
+            </div>
+            <h3>On-Premise IT Helpdesk &amp; Asset Ticketing System</h3>
+            <p class="card-summary">Role-based ticket lifecycle with automated agent assignment, live presence, and an integrated asset module, running on a local server.</p>
+            <ul class="pills" aria-label="Tech stack">
+              <li>Vanilla PHP</li><li>MySQL</li><li>JavaScript</li><li>Apache / XAMPP</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="#project/helpdesk" data-project-link="helpdesk">View Showcase <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ENGINEERING PRINCIPLES -->
+    <section id="approach" class="section section-alt app-view" data-view="approach" aria-labelledby="approach-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">How I Build</p>
+          <h2 id="approach-title">Engineering Approach</h2>
+          <p class="section-sub">Four principles that shape every system I ship.</p>
+        </header>
+
+        <div class="principles">
+          <article class="principle">
+            <span class="principle-num tnum" aria-hidden="true">01</span>
+            <h3>Pragmatic, Zero-Bloat Architecture</h3>
+            <p>I choose the stack that fits the hosting and the speed requirement. Plain PHP, SQLite, and vanilla JS are often the right answer: fewer moving parts, easy deployment, nothing to babysit.</p>
+          </article>
+          <article class="principle">
+            <span class="principle-num tnum" aria-hidden="true">02</span>
+            <h3>Data Integrity &amp; Concurrency</h3>
+            <p>Transactions around multi-step writes, optimistic locking for concurrent edits, idempotent sync so retries are safe, and consistent backups that can actually be restored.</p>
+          </article>
+          <article class="principle">
+            <span class="principle-num tnum" aria-hidden="true">03</span>
+            <h3>Security by Default</h3>
+            <p>RBAC enforced on the server, never just hidden in the UI. Every input validated, every query parameterized, and every role limited to the least privilege it needs.</p>
+          </article>
+          <article class="principle">
+            <span class="principle-num tnum" aria-hidden="true">04</span>
+            <h3>Operator-First UX</h3>
+            <p>Keyboard shortcuts for repetitive work, offline resilience for the field, and clear audit trails so the people running the system always know what happened and who did it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SKILLS -->
+    <section id="skills" class="section app-view" data-view="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Technical Skills</p>
+          <h2 id="skills-title">Skills matrix</h2>
+        </header>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Languages</h3>
+            <ul class="pills">
+              <li>PHP</li><li>JavaScript (ES6+)</li><li>Python</li><li>C#</li><li>C</li><li>C++</li><li>SQL</li><li>HTML5</li><li>CSS3</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Backend &amp; Databases</h3>
+            <ul class="pills">
+              <li>REST APIs</li><li>SQLite (WAL)</li><li>MySQL</li><li>Laravel</li><li>Node.js / Express</li><li>Schema Design</li><li>Query Optimization</li><li>Migrations</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Frontend &amp; UI</h3>
+            <ul class="pills">
+              <li>React</li><li>Next.js</li><li>Semantic HTML5</li><li>CSS3 / Grid / Flexbox</li><li>Vanilla JavaScript</li><li>Accessibility (WCAG)</li><li>Responsive Design</li><li>Offline-first UX</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Systems, Security &amp; Deployment</h3>
+            <ul class="pills">
+              <li>RBAC</li><li>Input Validation</li><li>Least Privilege</li><li>Apache / XAMPP</li><li>cPanel / Static Hosting</li><li>Linux (Ubuntu)</li><li>Google Sheets API</li><li>Backups &amp; Snapshots</li><li>Git</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ABOUT & CONTACT -->
+    <section id="about" class="section section-alt app-view" data-view="contact" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">Hands-on and systems-minded</h2>
+          <p>
+            I build enterprise-grade web software from the database schema and server-side security layer
+            up to the operator interface. My work emphasizes auditability, multi-role permissions, data
+            integrity, and maintainable architecture for reliable daily operations.
+          </p>
+          <p>
+            My approach is simple: understand the workflow first, keep the architecture as small as the
+            problem allows, and make the system easy for operators to trust and for the next developer
+            to maintain.
+          </p>
+        </div>
+
+        <div id="contact" class="contact-panel" aria-labelledby="contact-title">
+          <h2 id="contact-title" class="h3">Get in touch</h2>
+          <p class="contact-intro">Tell me about the workflow, the operational constraints, and the outcome you need.</p>
+
+          <div class="contact-links">
+            <button type="button" class="btn btn-outline btn-sm" id="copy-email" data-copy-email aria-label="Copy email address">
+              <span data-site="email">ruffymanuel.work@gmail.com</span>
+              <span class="copy-label" aria-live="polite">Copy</span>
+            </button>
+            <a class="btn btn-outline btn-sm" data-site-href="github" href="https://github.com/ruffymanuel" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+
+          <div class="contact-actions" aria-label="Primary contact actions">
+            <a class="btn btn-primary" href="mailto:ruffymanuel.work@gmail.com?subject=Enterprise%20Web%20Software%20%2F%20Engineering%20Inquiry&amp;body=Hi%20Ruffy%2C%0A%0AI'd%20like%20to%20discuss%3A%0A-%20Workflow%20%2F%20System%3A%20%0A-%20Timeline%3A%20" data-compose-email>Compose Email</a>
+            <a class="btn btn-outline" href="resume.html" download="Ruffy-Manuel-Resume.html">Download Resume</a>
+          </div>
+
+          <dl class="availability-card" aria-label="Availability and scope">
+            <div class="availability-row">
+              <dt>Status</dt>
+              <dd>Open to full-stack engineering roles &amp; enterprise web software builds</dd>
+            </div>
+            <div class="availability-row">
+              <dt>Core Focus</dt>
+              <dd>Enterprise web applications, internal platforms, multi-role workflows &amp; database architecture</dd>
+            </div>
+            <div class="availability-row">
+              <dt>Location</dt>
+              <dd>Quezon City, Philippines (UTC+8) &middot; Remote &amp; Hybrid</dd>
+            </div>
+            <div class="availability-row">
+              <dt>Response Time</dt>
+              <dd>Usually within 24 hours</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-view project-showcase" data-view="project" id="project-showcase" hidden>
+      <div class="project-showcase-shell">
+        <header class="project-showcase-controls">
+          <button type="button" class="btn btn-ghost btn-sm" id="project-back">Back to Projects</button>
+          <button type="button" class="btn btn-outline btn-sm" id="project-close" aria-label="Close project showcase">Close</button>
+          <button type="button" class="btn btn-outline btn-sm" id="project-prev">← Prev</button>
+          <button type="button" class="btn btn-outline btn-sm" id="project-next">Next →</button>
+        </header>
+        <div class="project-showcase-scroll" id="project-showcase-scroll">
+          <div id="project-showcase-content"></div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="app-statusbar" aria-label="Portfolio status">
+    <span>Quezon City, PH · UTC+8</span>
+    <span><i class="status-dot" aria-hidden="true"></i>Available for full-stack &amp; enterprise web work</span>
+    <span class="status-shortcut">1–5 or ←/→ switch views</span>
+  </footer>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year" class="tnum">2026</span> <span data-site="name">Ruffy Manuel</span>. Built with semantic HTML, CSS, and vanilla JavaScript.</p>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <dialog class="project-lightbox" id="project-lightbox" aria-labelledby="project-lightbox-title">
+    <div class="project-lightbox-shell">
+      <header>
+        <div>
+          <p class="eyebrow">Screenshot Gallery</p>
+          <h2 id="project-lightbox-title">Screenshot preview</h2>
+        </div>
+        <button type="button" class="project-lightbox-close" id="project-lightbox-close" aria-label="Close screenshot preview">&times;</button>
+      </header>
+      <div class="project-lightbox-stage">
+        <button type="button" class="project-lightbox-arrow" id="project-lightbox-prev" aria-label="Previous screenshot">&larr;</button>
+        <img id="project-lightbox-image" src="assets/images/showcase/fallback.svg" alt="Screenshot preview" loading="lazy" decoding="async">
+        <button type="button" class="project-lightbox-arrow" id="project-lightbox-next" aria-label="Next screenshot">&rarr;</button>
+      </div>
+      <p id="project-lightbox-caption" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <!-- CASE STUDY DRAWER -->
+  <div class="drawer-overlay" id="drawer-overlay" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1" hidden>
+    <div class="drawer-header">
+      <div>
+        <span class="tag" id="drawer-category"></span>
+        <h2 id="drawer-title" class="drawer-title"></h2>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close case study">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- TOASTS -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/data.js?v=2" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/nav.js?v=2" defer></script>
+  <script src="js/filter.js" defer></script>
+  <script src="js/drawer.js" defer></script>
+  <script src="js/contact.js?v=5" defer></script>
+  <script src="js/app-shell.js?v=1" defer></script>
+  <script src="js/main.js?v=2" defer></script>
+</body>
+</html>
