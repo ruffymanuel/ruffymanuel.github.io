@@ -64,6 +64,19 @@
       });
       mutationObserver.observe(dynamic, { childList: true });
     }
+
+    document.addEventListener('portfolio:viewchange', function (event) {
+      if (!event.detail || !event.detail.view) return;
+      var view = document.querySelector('[data-view="' + event.detail.view + '"]');
+      if (!view) return;
+      window.requestAnimationFrame(function () {
+        view.querySelectorAll('.motion-reveal').forEach(function (el) {
+          el.classList.remove('is-revealed');
+          void el.offsetWidth;
+          el.classList.add('is-revealed');
+        });
+      });
+    });
   }
 
   function initTyping() {
