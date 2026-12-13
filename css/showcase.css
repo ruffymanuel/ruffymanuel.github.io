@@ -382,17 +382,32 @@
   }
 
   .showcase-project-controls-inner {
+    gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
   .showcase-project-controls-inner::-webkit-scrollbar { display: none; }
   .showcase-project-controls-inner > .btn,
+  .showcase-nav .btn {
+    padding: 8px 10px;
+    font-size: 0;
+  }
+  .showcase-project-controls-inner > .btn::before,
+  .showcase-nav .btn::before {
+    font-size: .82rem;
+  }
+  .showcase-project-controls-inner > .btn::before { content: "← Back"; }
+  #showcase-close::before { content: "Close"; }
+  #showcase-prev::before { content: "← Prev"; }
+  #showcase-next::before { content: "Next →"; }
+  .showcase-project-controls-inner > .btn,
   .showcase-project-controls-inner .showcase-nav {
     flex: 0 0 auto;
   }
 
   .showcase-nav {
+    gap: 6px;
     flex-wrap: nowrap;
     justify-content: flex-start;
     overflow-x: auto;

@@ -376,6 +376,16 @@ ul { margin: 0; padding: 0; list-style: none; }
   100% { transform: scale(1); }
 }
 
+@media (hover: none) {
+  .card:hover {
+    border-color: var(--line);
+    box-shadow: none;
+    transform: none;
+  }
+  .card:hover::before { opacity: 0; }
+  .card:active { transform: scale(.985); }
+}
+
 .tag {
   display: inline-block; padding: 3px 10px;
   font: 600 .72rem var(--mono); letter-spacing: .04em; text-transform: uppercase;
@@ -603,7 +613,9 @@ ul { margin: 0; padding: 0; list-style: none; }
     flex-direction: column;
   }
   body.app-shell .site-header {
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 100;
     flex: none;
   }
   body.app-shell #main {
@@ -961,12 +973,23 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (max-width: 1023px) {
-  html, body.app-shell {
+  html {
     height: auto;
     overflow-y: auto;
   }
+  body.app-shell {
+    height: auto;
+    overflow: visible;
+  }
   body.app-shell .app-view {
     display: block !important;
+  }
+  body.app-shell .card-grid {
+    overflow-y: visible;
+    overscroll-behavior-y: auto;
+  }
+  body.app-shell .card {
+    touch-action: pan-y;
   }
   body.app-shell .app-view[hidden] {
     display: block !important;
