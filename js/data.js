@@ -14,10 +14,11 @@
   Portfolio.categories = {
     asset: 'Asset & Lifecycle Systems',
     pos: 'POS & Commerce',
-    helpdesk: 'Helpdesk & Operations'
+    helpdesk: 'Helpdesk & Operations',
+    attendance: 'Attendance & Workforce'
   };
 
-  Portfolio.showcaseOrder = ['itm', 'tallyonpos', 'helpdesk'];
+  Portfolio.showcaseOrder = ['itm', 'tallyonpos', 'helpdesk', 'shiftledger'];
 
   Portfolio.studies = {
     itm: {
@@ -125,6 +126,43 @@
         'Less manual triage through automated assignment.',
         'Recurring hardware problems become visible through asset-linked tickets.',
         'Runs entirely on-premise, so data stays inside the organisation.'
+      ]
+    },
+
+    shiftledger: {
+      title: 'ShiftLedger — Shift & Attendance Operations System',
+      category: 'attendance',
+      showcase: {
+        role: 'Role-based shift, attendance, reconciliation, and audit platform',
+        stack: ['PHP 8.1+', 'SQLite', 'Vanilla JavaScript', 'IndexedDB', 'CSRF / RBAC', 'Apache / XAMPP'],
+        screenshots: [
+          { src: 'assets/images/showcase/shiftledger-terminal.png', alt: 'ShiftLedger employee attendance terminal', caption: 'Employee terminal: fast time-in and time-out capture for a single physical entrance.' },
+          { src: 'assets/images/showcase/shiftledger-dashboard.png', alt: 'ShiftLedger operations dashboard', caption: 'Operations dashboard: live shift counts, synchronization status, and attention summaries.' },
+          { src: 'assets/images/showcase/shiftledger-shifts.png', alt: 'ShiftLedger shift list and filters', caption: 'Shift workspace: searchable operational shifts with status filters and open actions.' },
+          { src: 'assets/images/showcase/shiftledger-audit.png', alt: 'ShiftLedger immutable audit inspector', caption: 'Audit inspector: immutable before-and-after history for employee and shift records.' }
+        ]
+      },
+      problem:
+        'Attendance operations need a fast, reliable entrance workflow while keeping history explainable and protected. ShiftLedger provides a scoped operator terminal, role-based management views, offline punch tolerance, reconciliation workflows, and an immutable audit trail for a single physical entrance.',
+      architecture: [
+        { t: 'Server', d: 'PHP 8.1+ HTTP routes enforce role scope, CSRF checks, input validation, and rate limiting. PDO manages SQLite transactions and migrations.' },
+        { t: 'Database', d: 'SQLite stores employees, shifts, attendance events, reconciliation records, and audit snapshots. Batch writes use BEGIN IMMEDIATE transactions.' },
+        { t: 'Entrance client', d: 'A plain JavaScript terminal provides focused check-in capture and reconnect synchronization without framework dependencies.' },
+        { t: 'Offline queue', d: 'IndexedDB holds idempotent client event IDs while disconnected. Replayed events confirm duplicates safely instead of counting punches twice.' }
+      ],
+      highlights: [
+        { t: 'Shift state lifecycle', d: 'Shifts move through OPEN, SUBMITTED, DISPUTED, and RECONCILED states with server-side transition rules.' },
+        { t: 'Scoped role access', d: 'Operators, supervisors, auditors, and administrators receive only the capabilities and site or department scope assigned to them.' },
+        { t: 'Optimistic concurrency', d: 'Shift writes compare expected version tokens and reject stale updates with HTTP 409 instead of overwriting newer work.' },
+        { t: 'Idempotent synchronization', d: 'UUID client event IDs ensure repeated terminal submissions return confirmed duplicates and do not inflate headcount.' },
+        { t: 'Reconciliation controls', d: 'Reconciled shifts reject standard punches and direct edits. Explicit administrative adjustments require a reason and current version token.' },
+        { t: 'Immutable audit history', d: 'Audit snapshots and state changes commit in the same transaction, while database triggers prevent audit-log modification.' }
+      ],
+      impact: [
+        'Entrance operators can record attendance quickly while supervisors and auditors retain scoped oversight.',
+        'Offline terminal punches remain visible as pending until confirmed by the server.',
+        'Duplicate replay, stale edits, cross-site writes, and unapproved reconciled changes are rejected safely.',
+        'Reconciliation and audit data stay tied to the same transactions that changed shift state.'
       ]
     }
   };

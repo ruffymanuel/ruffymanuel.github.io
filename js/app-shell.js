@@ -11,6 +11,7 @@
   var selectedShot = 0;
   var projectTrigger = null;
   var projectOrder = [];
+  var initialHash = true;
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, function (char) {
@@ -25,7 +26,13 @@
     });
   }
 
-  function showView(view, updateHash) {
+  function emitViewChange(view) {
+    document.dispatchEvent(new CustomEvent('portfolio:viewchange', {
+      detail: { view: view }
+    }));
+  }
+
+  function showView(view, updateHash, emitChange) {
     if (!desktopQuery.matches) return;
     currentView = VIEW_IDS.indexOf(view) >= 0 ? view : 'overview';
     document.querySelectorAll('.app-view').forEach(function (panel) {
@@ -35,13 +42,14 @@
     });
     setActiveTab(currentView);
     if (updateHash !== false) history.replaceState(null, '', '#' + currentView);
+    if (emitChange) emitViewChange(currentView);
   }
 
   function projectUrl(id) {
     return '#project/' + encodeURIComponent(id);
   }
 
-  function showProject(id, updateHash) {
+  function showProject(id, updateHash, emitChange) {
     if (!desktopQuery.matches || !P.studies[id]) return;
     projectId = id;
     projectIndex = projectOrder.indexOf(id);
@@ -55,6 +63,7 @@
     setActiveTab('');
     renderProject();
     if (updateHash !== false) history.replaceState(null, '', projectUrl(id));
+    if (emitChange) emitViewChange('project');
   }
 
   function renderList(id, items) {
@@ -77,6 +86,12 @@
 
     content.innerHTML =
       '<section class="project-showcase-hero">' +
+        '<button type="button" class="project-showcase-arrow project-showcase-arrow-prev" id="project-arrow-prev" aria-label="Previous project">' +
+          '<span class="project-showcase-arrow-icon" aria-hidden="true">&larr;</span><span>Prev</span>' +
+        '</button>' +
+        '<button type="button" class="project-showcase-arrow project-showcase-arrow-next" id="project-arrow-next" aria-label="Next project">' +
+          '<span>Next</span><span class="project-showcase-arrow-icon" aria-hidden="true">&rarr;</span>' +
+        '</button>' +
         '<p class="eyebrow">' + escapeHtml(P.categories[study.category] || 'Project Showcase') + '</p>' +
         '<h1>' + escapeHtml(study.title) + '</h1>' +
         '<p class="project-showcase-role">' + escapeHtml(showcase.role || '') + '</p>' +
@@ -176,18 +191,20 @@
 
   function moveProject(direction) {
     projectIndex = (projectIndex + direction + projectOrder.length) % projectOrder.length;
-    showProject(projectOrder[projectIndex], true);
+    showProject(projectOrder[projectIndex], true, true);
   }
 
   function bindProjectControls() {
+    document.getElementById('project-showcase-content').addEventListener('click', function (event) {
+      if (event.target.closest('#project-arrow-prev')) moveProject(-1);
+      else if (event.target.closest('#project-arrow-next')) moveProject(1);
+    });
     document.getElementById('project-back').addEventListener('click', function () {
-      showView('projects', true);
+      showView('projects', true, true);
     });
     document.getElementById('project-close').addEventListener('click', function () {
-      showView('projects', true);
+      showView('projects', true, true);
     });
-    document.getElementById('project-prev').addEventListener('click', function () { moveProject(-1); });
-    document.getElementById('project-next').addEventListener('click', function () { moveProject(1); });
     document.getElementById('project-lightbox-close').addEventListener('click', closeLightbox);
     document.getElementById('project-lightbox-prev').addEventListener('click', function () {
       var shots = P.studies[projectId].showcase.screenshots;
@@ -206,12 +223,14 @@
   }
 
   function handleHash() {
+    var initial = initialHash;
+    initialHash = false;
     var hash = window.location.hash.slice(1);
     if (hash.indexOf('project/') === 0) {
-      showProject(decodeURIComponent(hash.slice(8)), false);
+      showProject(decodeURIComponent(hash.slice(8)), false, !initial);
       return;
     }
-    showView(VIEW_IDS.indexOf(hash) >= 0 ? hash : 'overview', false);
+    showView(VIEW_IDS.indexOf(hash) >= 0 ? hash : 'overview', false, !initial);
   }
 
   function bindTabs() {
@@ -219,7 +238,7 @@
       link.addEventListener('click', function (event) {
         if (!desktopQuery.matches) return;
         event.preventDefault();
-        showView(link.getAttribute('data-app-tab'), true);
+        showView(link.getAttribute('data-app-tab'), true, true);
       });
     });
   }
@@ -237,17 +256,17 @@
           closeLightbox();
         } else if (currentView === 'project') {
           event.preventDefault();
-          showView('projects', true);
+          showView('projects', true, true);
         }
       } else if (/^[1-5]$/.test(event.key)) {
         event.preventDefault();
-        showView(VIEW_IDS[Number(event.key) - 1], true);
+        showView(VIEW_IDS[Number(event.key) - 1], true, true);
       } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         var index = VIEW_IDS.indexOf(currentView);
         if (currentView === 'project') index = 1;
         var delta = event.key === 'ArrowRight' ? 1 : -1;
-        showView(VIEW_IDS[(index + delta + VIEW_IDS.length) % VIEW_IDS.length], true);
+        showView(VIEW_IDS[(index + delta + VIEW_IDS.length) % VIEW_IDS.length], true, true);
       }
     });
   }

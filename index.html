@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ruffy Manuel — Full-Stack Developer & Internal Systems Builder</title>
-  <meta name="description" content="Full-stack developer building enterprise-grade operational software, reliable databases, and internal business tools. Case studies in asset management, POS, and helpdesk systems.">
+  <meta name="description" content="Full-stack developer building enterprise-grade operational software, reliable databases, and internal business tools. Case studies in assets, POS, helpdesk, and workforce systems.">
   <meta name="theme-color" content="#0a0d14">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f19'/%3E%3Cpath d='M9 10l6 6-6 6M17 22h7' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=6">
+  <link rel="stylesheet" href="css/styles.css?v=23">
 </head>
 <body class="app-shell">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -87,7 +87,7 @@
 
         <ul class="metrics" aria-label="Highlights">
           <li class="metric">
-            <span class="metric-value tnum">3</span>
+            <span class="metric-value tnum">4</span>
             <span class="metric-label">Enterprise Internal Systems</span>
           </li>
           <li class="metric">
@@ -116,12 +116,16 @@
           <button type="button" class="chip" data-filter="asset" aria-pressed="false">Asset &amp; Lifecycle Systems</button>
           <button type="button" class="chip" data-filter="pos" aria-pressed="false">POS &amp; Commerce</button>
           <button type="button" class="chip" data-filter="helpdesk" aria-pressed="false">Helpdesk &amp; Operations</button>
-          <span class="filter-count tnum" id="filter-count" role="status" aria-live="polite">Showing 3 of 3</span>
+          <button type="button" class="chip" data-filter="attendance" aria-pressed="false">Attendance &amp; Workforce</button>
+          <span class="filter-count tnum" id="filter-count" role="status" aria-live="polite">Showing 4 of 4</span>
         </div>
 
-        <div class="card-grid" id="project-grid">
+        <div class="card-grid" id="project-grid" tabindex="0" aria-label="Project case studies">
 
           <article class="card" data-category="asset" data-id="itm">
+            <div class="card-preview">
+              <img src="assets/images/showcase/itm-dashboard.png" alt="ITM asset management dashboard" loading="lazy" decoding="async">
+            </div>
             <div class="card-top">
               <span class="tag">Asset &amp; Lifecycle Systems</span>
               <span class="card-index tnum" aria-hidden="true">01</span>
@@ -137,6 +141,9 @@
           </article>
 
           <article class="card" data-category="pos" data-id="tallyonpos">
+            <div class="card-preview">
+              <img src="assets/images/showcase/tallyon-pos.png" alt="tallyonPOS point-of-sale checkout" loading="lazy" decoding="async">
+            </div>
             <div class="card-top">
               <span class="tag">POS &amp; Commerce</span>
               <span class="card-index tnum" aria-hidden="true">02</span>
@@ -152,6 +159,9 @@
           </article>
 
           <article class="card" data-category="helpdesk" data-id="helpdesk">
+            <div class="card-preview">
+              <img src="assets/images/showcase/helpdesk-dashboard.png" alt="On-premise helpdesk dashboard" loading="lazy" decoding="async">
+            </div>
             <div class="card-top">
               <span class="tag">Helpdesk &amp; Operations</span>
               <span class="card-index tnum" aria-hidden="true">03</span>
@@ -163,6 +173,24 @@
             </ul>
             <div class="card-actions">
               <a class="btn btn-primary" href="#project/helpdesk" data-project-link="helpdesk">View Showcase <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-category="attendance" data-id="shiftledger">
+            <div class="card-preview">
+              <img src="assets/images/showcase/shiftledger-terminal.png" alt="ShiftLedger employee attendance terminal" loading="lazy" decoding="async">
+            </div>
+            <div class="card-top">
+              <span class="tag">Attendance &amp; Workforce</span>
+              <span class="card-index tnum" aria-hidden="true">04</span>
+            </div>
+            <h3>ShiftLedger &mdash; Shift &amp; Attendance Operations System</h3>
+            <p class="card-summary">Role-based shift tracking with offline entrance punches, idempotent synchronization, reconciliation, and append-only audit history.</p>
+            <ul class="pills" aria-label="Tech stack">
+              <li>PHP 8.1+</li><li>SQLite</li><li>Vanilla JS</li><li>IndexedDB</li><li>Role-Based Access</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="#project/shiftledger" data-project-link="shiftledger">View Showcase <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
 
@@ -303,8 +331,6 @@
         <header class="project-showcase-controls">
           <button type="button" class="btn btn-ghost btn-sm" id="project-back">Back to Projects</button>
           <button type="button" class="btn btn-outline btn-sm" id="project-close" aria-label="Close project showcase">Close</button>
-          <button type="button" class="btn btn-outline btn-sm" id="project-prev">← Prev</button>
-          <button type="button" class="btn btn-outline btn-sm" id="project-next">Next →</button>
         </header>
         <div class="project-showcase-scroll" id="project-showcase-scroll">
           <div id="project-showcase-content"></div>
@@ -363,13 +389,13 @@
   <!-- TOASTS -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
 
-  <script src="js/data.js?v=2" defer></script>
+  <script src="js/data.js?v=3" defer></script>
   <script src="js/ui.js" defer></script>
   <script src="js/nav.js?v=2" defer></script>
-  <script src="js/filter.js" defer></script>
+  <script src="js/filter.js?v=3" defer></script>
   <script src="js/drawer.js" defer></script>
   <script src="js/contact.js?v=5" defer></script>
-  <script src="js/app-shell.js?v=1" defer></script>
-  <script src="js/main.js?v=2" defer></script>
+  <script src="js/app-shell.js?v=5" defer></script>
+  <script src="js/main.js?v=10" defer></script>
 </body>
 </html>

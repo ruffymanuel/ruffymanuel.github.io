@@ -20,6 +20,23 @@
   white-space: nowrap;
 }
 
+.showcase-project-controls {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 19;
+  background: rgba(10,13,20,.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.showcase-project-controls-inner {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .showcase-nav {
   display: flex;
   flex-wrap: nowrap;
@@ -40,6 +57,14 @@
     radial-gradient(circle at 88% 12%, var(--accent-soft), transparent 30%),
     linear-gradient(180deg, var(--bg), var(--bg-alt));
 }
+.showcase-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 78% 20%, var(--accent-soft), transparent 38%);
+  opacity: .55;
+}
 .showcase-hero::after {
   content: "";
   position: absolute;
@@ -53,6 +78,14 @@
   mask-image: linear-gradient(to bottom, transparent 8%, black 45%, transparent 92%);
 }
 .showcase-hero .container { position: relative; z-index: 1; }
+.showcase-hero .container > * {
+  opacity: 0;
+  animation: hero-rise .72s var(--ease) both;
+}
+.showcase-hero .container > :nth-child(2) { animation-delay: 80ms; }
+.showcase-hero .container > :nth-child(3) { animation-delay: 160ms; }
+.showcase-hero .container > :nth-child(4) { animation-delay: 240ms; }
+.showcase-hero .container > :nth-child(5) { animation-delay: 320ms; }
 
 .showcase-hero h1 {
   max-width: 22ch;
@@ -82,11 +115,13 @@
   min-height: 40px;
   padding: 8px 14px;
   color: var(--ink-2);
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
   border-radius: 999px;
   text-decoration: none;
   font-weight: 600;
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
 }
 
 .quick-jumps a:hover {
@@ -96,7 +131,7 @@
 
 .showcase-section {
   padding: 88px 0;
-  scroll-margin-top: calc(var(--header-h) + 18px);
+  scroll-margin-top: calc(var(--header-h) + 72px);
 }
 
 .showcase-content {
@@ -119,10 +154,12 @@
 .showcase-panel {
   padding: 24px;
   color: var(--ink-2);
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
 }
 
 .showcase-panel p:last-child {
@@ -137,11 +174,13 @@
 
 .showcase-list-item {
   padding: 20px 22px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
   border-left: 3px solid var(--accent);
   border-radius: var(--radius);
   transition: border-color .2s var(--ease), transform .2s var(--ease);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
 }
 .showcase-list-item:hover { border-color: var(--line-strong); border-left-color: var(--accent); transform: translateY(-2px); }
 
@@ -164,11 +203,13 @@
   width: 100%;
   padding: 0;
   overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
   cursor: zoom-in;
   transition: border-color .2s var(--ease), box-shadow .2s var(--ease), transform .2s var(--ease);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
 }
 .gallery-preview:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
 
@@ -184,9 +225,11 @@
   margin: 0;
   padding: 14px 16px;
   color: var(--ink-2);
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
 }
 
 .gallery-thumbs {
@@ -197,11 +240,13 @@
 
 .gallery-thumb {
   padding: 6px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: border-color .2s var(--ease), transform .2s var(--ease);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
 }
 .gallery-thumb:hover { border-color: var(--line-strong); transform: translateY(-2px); }
 
@@ -230,11 +275,13 @@
 .lightbox {
   width: min(1080px, calc(100% - 24px));
   padding: 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
   color: var(--ink);
   box-shadow: 0 24px 80px rgba(0,0,0,.28);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
 }
 
 .lightbox::backdrop {
@@ -289,7 +336,7 @@
 .lightbox-arrow {
   width: 44px;
   height: 44px;
-  background: var(--surface);
+  background: var(--glass);
   border: 1px solid var(--line-strong);
   border-radius: 50%;
   color: var(--ink);
@@ -330,21 +377,44 @@
 
 @media (max-width: 760px) {
   .showcase-header-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    padding-top: 14px;
-    padding-bottom: 14px;
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .showcase-project-controls-inner {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .showcase-project-controls-inner::-webkit-scrollbar { display: none; }
+  .showcase-project-controls-inner > .btn,
+  .showcase-project-controls-inner .showcase-nav {
+    flex: 0 0 auto;
   }
 
   .showcase-nav {
-    width: 100%;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
+  .showcase-nav::-webkit-scrollbar { display: none; }
+  .showcase-nav .btn { flex: 0 0 auto; }
 
   .showcase-hero {
     padding-top: 48px;
   }
+
+  .quick-jumps {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .quick-jumps::-webkit-scrollbar { display: none; }
+  .quick-jumps a { flex: 0 0 auto; }
 
   .showcase-section {
     padding: 52px 0;

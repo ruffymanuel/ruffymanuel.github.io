@@ -195,6 +195,7 @@
   }
 
   function closeShowcase() {
+    sessionStorage.setItem('portfolio-page-change', '1');
     var referrer = document.referrer || '';
     if (referrer.indexOf('/portfolio/index.html') >= 0 || referrer.indexOf('/portfolio/') >= 0) {
       window.history.back();

@@ -6,26 +6,46 @@
   <title>Project Showcase — Ruffy Manuel</title>
   <meta name="description" content="Engineering showcases for enterprise internal systems.">
   <meta name="theme-color" content="#0a0d14">
-  <link rel="stylesheet" href="css/styles.css?v=4">
-  <link rel="stylesheet" href="css/showcase.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="stylesheet" href="css/showcase.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#showcase-main">Skip to showcase</a>
 
-  <header class="showcase-header">
+  <header class="showcase-header" id="top">
     <div class="container showcase-header-inner">
       <a class="brand" href="index.html">
         <span class="brand-mark" aria-hidden="true">&gt;_</span>
         <span data-site="name">Ruffy Manuel</span>
       </a>
-      <nav class="showcase-nav" aria-label="Showcase navigation">
-        <a class="btn btn-ghost btn-sm" href="index.html#projects">Back to Portfolio</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="index.html#overview">Overview</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#approach">Engineering Approach</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href="index.html#contact">Resume / Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="showcase-project-controls">
+    <div class="container showcase-project-controls-inner">
+      <a class="btn btn-ghost btn-sm" href="index.html#projects">Back to Projects</a>
+      <nav class="showcase-nav" aria-label="Project navigation">
         <button type="button" class="btn btn-outline btn-sm" id="showcase-close" aria-label="Close showcase and return to portfolio">Close</button>
         <a class="btn btn-outline btn-sm" id="showcase-prev" href="index.html#projects">Previous Project</a>
         <a class="btn btn-outline btn-sm" id="showcase-next" href="index.html#projects">Next Project</a>
       </nav>
     </div>
-  </header>
+  </div>
 
   <main id="showcase-main">
     <section class="showcase-hero" aria-labelledby="showcase-title">
@@ -123,7 +143,9 @@
     </div>
   </dialog>
 
-  <script src="js/data.js" defer></script>
-  <script src="js/showcase.js?v=4" defer></script>
+  <script src="js/data.js?v=3" defer></script>
+  <script src="js/nav.js?v=2" defer></script>
+  <script src="js/main.js?v=10" defer></script>
+  <script src="js/showcase.js?v=5" defer></script>
 </body>
 </html>
